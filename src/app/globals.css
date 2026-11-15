@@ -1,0 +1,388 @@
+/* Class names only live in app/ and components/, so scan just those instead of
+   the whole project. This also keeps the photographs in src/assets out of the
+   scan: a large image that is briefly locked (for example while OneDrive syncs
+   it) would otherwise make the CSS build fail. */
+@import "tailwindcss" source(none);
+@source "../app";
+@source "../components";
+
+/* ---------------------------------------------------------------------------
+   ARVEN design tokens
+   --------------------------------------------------------------------------- */
+
+@theme inline {
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme {
+  /* Brand palette */
+  --color-leather: #604735;
+  --color-navy: #202d3c;
+  --color-soft-grey: #aeb2b1;
+  --color-graphite: #303432;
+  --color-ivory: #eae6dd;
+
+  /* Supporting surfaces & tints, derived from the palette above */
+  --color-ivory-light: #f3f0ea;
+  --color-ivory-deep: #e0d9cc;
+  --color-sand: #ddd7cb;
+  --color-sand-warm: #d4cbb8;
+  --color-leather-light: #8b6b55;
+  --color-leather-muted: #7a5c45;
+  --color-navy-soft: #2a3848;
+  --color-champagne: #cdb892;
+
+  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------------------------------------------------------------------------
+   Base
+   --------------------------------------------------------------------------- */
+
+@layer base {
+  html {
+    background: var(--color-ivory);
+    color: var(--color-graphite);
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    font-weight: 300;
+    letter-spacing: 0.015em;
+    line-height: 1.75;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-leather);
+    color: var(--color-ivory);
+  }
+
+  :focus-visible {
+    outline: 1px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.012em;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Utilities
+   --------------------------------------------------------------------------- */
+
+/* Page gutter + max width shared by every section. */
+@utility container-page {
+  width: 100%;
+  max-width: 100rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4.5vw, 4.5rem);
+}
+
+/* Small, widely tracked uppercase label. */
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  line-height: 1.45;
+  text-transform: uppercase;
+
+  @media (min-width: 640px) {
+    letter-spacing: 0.32em;
+  }
+}
+
+/* Primary section display headline. */
+@utility type-display {
+  font-family: var(--font-serif);
+  font-size: clamp(2.75rem, 6.4vw, 6rem);
+  font-weight: 400;
+  letter-spacing: -0.018em;
+  line-height: 1.02;
+}
+
+/* Mid-scale section headline (studio, editions, newsletter). */
+@utility type-display-md {
+  font-family: var(--font-serif);
+  font-size: clamp(2.35rem, 4.8vw, 4.85rem);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.04;
+}
+
+/* Compact display for denser columns. */
+@utility type-display-sm {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 4.2vw, 4.25rem);
+  font-weight: 400;
+  letter-spacing: -0.012em;
+  line-height: 1.06;
+}
+
+/* Long-form editorial lede / manifesto. */
+@utility type-lede {
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 3.6vw, 3.35rem);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.22;
+}
+
+/* Pull quote and short serif asides. */
+@utility type-pull {
+  font-family: var(--font-serif);
+  font-size: clamp(1.55rem, 2.5vw, 2.35rem);
+  font-weight: 400;
+  letter-spacing: -0.006em;
+  line-height: 1.28;
+}
+
+/* Supporting body copy in sections. */
+@utility type-body {
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  font-weight: 300;
+  letter-spacing: 0.015em;
+  line-height: 1.75;
+}
+
+/* Fine print, footnotes and meta lines. */
+@utility type-caption {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: 0.035em;
+  line-height: 1.55;
+}
+
+/* Underline that draws in from the left on hover / focus. */
+@utility link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  padding-bottom: 0.2em;
+  transition: background-size 0.6s var(--ease-luxe);
+
+  &:hover,
+  &:focus-visible,
+  &[aria-current="location"] {
+    background-size: 100% 1px;
+  }
+}
+
+/* Hide scrollbars on horizontal galleries while keeping them scrollable. */
+@utility scrollbar-none {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Hairline rule used as a quiet seam between related light surfaces. */
+@utility section-rule {
+  display: block;
+  height: 1px;
+  width: 100%;
+  background: color-mix(in srgb, var(--color-graphite) 12%, transparent);
+}
+
+/* Soft sand wash for light sections that need a second plane of depth. */
+@utility surface-sand-wash {
+  background-image:
+    radial-gradient(
+      90% 70% at 12% 0%,
+      color-mix(in srgb, var(--color-sand-warm) 55%, transparent) 0%,
+      transparent 62%
+    ),
+    radial-gradient(
+      80% 60% at 92% 18%,
+      color-mix(in srgb, var(--color-sand) 40%, transparent) 0%,
+      transparent 58%
+    );
+}
+
+/* ---------------------------------------------------------------------------
+   Film grain: a faint paper texture over the whole page
+   --------------------------------------------------------------------------- */
+
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.19 0 0 0 0 0.2 0 0 0 0 0.2 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------------------------------------------------------------------------
+   Intro curtain: the page-load transition.
+   Pure CSS so the page is never left covered if JavaScript is slow or fails.
+   Timing is mirrored by INTRO_DELAY in src/lib/motion.ts.
+   --------------------------------------------------------------------------- */
+
+.intro-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--color-graphite);
+  color: var(--color-ivory);
+  pointer-events: none;
+  animation: curtain-lift 0.95s var(--ease-luxe) 1.05s forwards;
+}
+
+.intro-curtain__mark {
+  opacity: 0;
+  animation: curtain-mark 0.9s var(--ease-luxe) 0.1s forwards;
+}
+
+.intro-curtain__rule {
+  display: block;
+  height: 1px;
+  margin-top: 1.25rem;
+  background: currentColor;
+  opacity: 0.5;
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: curtain-rule 0.9s var(--ease-luxe) 0.25s forwards;
+}
+
+@keyframes curtain-lift {
+  to {
+    transform: translateY(-100%);
+    visibility: hidden;
+  }
+}
+
+@keyframes curtain-mark {
+  from {
+    opacity: 0;
+    transform: translateY(0.6rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes curtain-rule {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   3D stage: fades the canvas into the page on all four sides, so a close-up
+   that fills the frame never ends in a hard edge.
+   --------------------------------------------------------------------------- */
+
+.stage-fade {
+  mask-image:
+    linear-gradient(to right, transparent, #000 9%, #000 91%, transparent),
+    linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent);
+  mask-composite: intersect;
+}
+
+/* ---------------------------------------------------------------------------
+   Marquee
+   --------------------------------------------------------------------------- */
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marquee 72s linear infinite;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Scroll cue in the hero
+   --------------------------------------------------------------------------- */
+
+.scroll-cue__line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  transform-origin: top;
+  animation: scroll-cue 2.4s var(--ease-luxe) infinite;
+}
+
+@keyframes scroll-cue {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  51% {
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+/* Soft fade/scale when the 3D studio canvas first mounts. */
+@keyframes stage-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-stage-enter {
+  animation: stage-enter 0.85s var(--ease-luxe) both;
+}
+
+/* ---------------------------------------------------------------------------
+   Reduced motion
+   --------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-curtain {
+    display: none;
+  }
+
+  .marquee__track,
+  .scroll-cue__line::after,
+  .animate-stage-enter {
+    animation: none;
+  }
+}
