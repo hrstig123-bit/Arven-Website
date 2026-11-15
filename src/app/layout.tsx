@@ -5,23 +5,57 @@ import { IntroCurtain } from "@/components/layout/IntroCurtain";
 import { Navigation } from "@/components/layout/Navigation";
 import { MotionProvider } from "@/components/providers/MotionProvider";
 import { sans, serif } from "@/lib/fonts";
+import { getSiteUrl } from "@/lib/site";
 
 import "./globals.css";
 
+const siteUrl = getSiteUrl();
+
+const title = "ARVEN — A better space to work.";
+const description =
+  "ARVEN designs premium workspace objects in leather, walnut and brass. Warm, quiet and made to last — a better space to work.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
-    default: "ARVEN — A better space to work.",
+    default: title,
     template: "%s — ARVEN",
   },
-  description:
-    "ARVEN designs premium workspace objects in leather, walnut and brass. Warm, quiet and made to last: a better space to work.",
+  description,
   applicationName: "ARVEN",
+  authors: [{ name: "ARVEN" }],
+  creator: "ARVEN",
+  publisher: "ARVEN",
+  keywords: [
+    "ARVEN",
+    "workspace accessories",
+    "desk mat",
+    "pen holder",
+    "cable organizer",
+    "leather",
+    "walnut",
+    "brass",
+    "Scandinavian design",
+  ],
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
-    title: "ARVEN — A better space to work.",
-    description:
-      "Premium workspace objects in leather, walnut and brass. Collection 01 is in prototype.",
+    title,
+    description,
     siteName: "ARVEN",
+    locale: "en_GB",
     type: "website",
+    url: "/",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 
