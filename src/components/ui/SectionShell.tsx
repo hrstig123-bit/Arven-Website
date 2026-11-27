@@ -7,12 +7,14 @@ import {
 import { cn } from "@/lib/cn";
 
 const tones = {
+  /* Cream islands — breathing room against the espresso base */
   ivory: "bg-ivory text-graphite",
   "ivory-light": "bg-ivory-light text-graphite",
   "ivory-deep": "bg-ivory-deep text-graphite",
   sand: "bg-sand text-graphite",
+  /* Dark cozy major stages */
   studio:
-    "bg-[radial-gradient(125%_95%_at_72%_38%,var(--color-ivory-light)_0%,var(--color-ivory)_38%,var(--color-sand)_72%,var(--color-sand-warm)_100%)] text-graphite",
+    "bg-[radial-gradient(120%_95%_at_70%_35%,var(--color-walnut)_0%,var(--color-espresso)_48%,#1f1a17_100%)] text-ivory",
   graphite: "bg-graphite text-ivory",
   leather: "bg-leather text-ivory",
   navy: "bg-navy text-ivory",
@@ -26,15 +28,15 @@ export type SectionTone = keyof typeof tones;
  */
 const bridges = {
   "from-dark":
-    "bg-[linear-gradient(to_bottom,rgba(21,17,13,0.22)_0%,rgba(21,17,13,0.08)_45%,transparent_100%)]",
+    "bg-[linear-gradient(to_bottom,rgba(41,35,31,0.55)_0%,rgba(41,35,31,0.18)_45%,transparent_100%)]",
   "from-graphite":
-    "bg-[linear-gradient(to_bottom,rgba(48,52,50,0.28)_0%,rgba(48,52,50,0.1)_40%,transparent_100%)]",
+    "bg-[linear-gradient(to_bottom,rgba(41,35,31,0.5)_0%,rgba(41,35,31,0.16)_40%,transparent_100%)]",
   "from-leather":
-    "bg-[linear-gradient(to_bottom,rgba(96,71,53,0.22)_0%,rgba(96,71,53,0.08)_45%,transparent_100%)]",
+    "bg-[linear-gradient(to_bottom,rgba(102,81,63,0.4)_0%,rgba(102,81,63,0.12)_45%,transparent_100%)]",
   "from-light":
-    "bg-[linear-gradient(to_bottom,rgba(234,230,221,0.55)_0%,rgba(234,230,221,0.18)_50%,transparent_100%)]",
+    "bg-[linear-gradient(to_bottom,rgba(224,213,197,0.45)_0%,rgba(224,213,197,0.12)_50%,transparent_100%)]",
   "from-sand":
-    "bg-[linear-gradient(to_bottom,rgba(212,203,184,0.45)_0%,rgba(212,203,184,0.12)_50%,transparent_100%)]",
+    "bg-[linear-gradient(to_bottom,rgba(201,187,167,0.4)_0%,rgba(201,187,167,0.1)_50%,transparent_100%)]",
 } as const;
 
 export type SectionBridge = keyof typeof bridges;

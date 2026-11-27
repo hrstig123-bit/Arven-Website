@@ -68,6 +68,9 @@ export function Story() {
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
           <Reveal className="lg:col-span-3">
             <p className="eyebrow text-leather">The story</p>
+            <p className="mt-6 font-serif text-5xl font-light leading-none text-leather/35 lg:text-6xl">
+              03
+            </p>
           </Reveal>
           <div className="lg:col-span-9">
             <h2 className="sr-only">The ARVEN story</h2>
@@ -84,31 +87,7 @@ export function Story() {
           </div>
         </div>
 
-        <div className="mt-20 grid gap-8 lg:mt-32 lg:grid-cols-12">
-          <figure className="lg:col-span-7">
-            <ParallaxImage
-              photo={photos.storyTools}
-              sizes="(min-width: 1024px) 56vw, 100vw"
-              className="aspect-[3/2]"
-            />
-            <figcaption className="eyebrow mt-4 text-graphite/55">
-              Tools of the trade
-            </figcaption>
-          </figure>
-
-          <figure className="lg:col-span-4 lg:col-start-9 lg:mt-36">
-            <ParallaxImage
-              photo={photos.storyPattern}
-              sizes="(min-width: 1024px) 32vw, 100vw"
-              className="aspect-[4/5]"
-            />
-            <figcaption className="eyebrow mt-4 text-graphite/55">
-              From paper pattern to leather
-            </figcaption>
-          </figure>
-        </div>
-
-        <div className="mt-20 grid gap-10 lg:mt-28 lg:grid-cols-12 lg:items-end lg:gap-8">
+        <div className="mt-16 grid gap-10 lg:mt-24 lg:grid-cols-12 lg:items-end lg:gap-8">
           <figure className="lg:col-span-5">
             <ParallaxImage
               photo={photos.storyWalnut}

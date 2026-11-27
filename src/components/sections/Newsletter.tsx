@@ -59,9 +59,10 @@ export function Newsletter() {
         <div className="lg:col-span-5 lg:col-start-8 lg:pt-4">
           <Reveal delay={0.1}>
             <p className="type-body max-w-md text-ivory/80">
-              Collection 01 is still taking shape. Leave your address and we
-              will write when the first pieces are ready. Occasional letters,
-              nothing more.
+              Collection 01 is still taking shape. This signup preview is not
+              connected to a mailing list yet — you can try the form, but your
+              address will not be stored. When the list opens, occasional
+              letters only.
             </p>
           </Reveal>
 
@@ -113,7 +114,7 @@ export function Newsletter() {
                       type="submit"
                       className="eyebrow group/submit flex shrink-0 items-center gap-3 py-4"
                     >
-                      Join
+                      Preview
                       <ArrowIcon className="transition-transform duration-700 ease-luxe group-hover/submit:translate-x-1.5" />
                     </button>
                   </div>
@@ -124,7 +125,7 @@ export function Newsletter() {
                   >
                     {status === "invalid"
                       ? "Please enter a valid email address."
-                      : "We only write when there is something worth saying."}
+                      : "Preview only — nothing is sent or stored yet."}
                   </p>
                 </motion.form>
               )}

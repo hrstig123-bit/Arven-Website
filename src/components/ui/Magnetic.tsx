@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useMotionValue, useSpring } from "motion/react";
+import { motion, useMotionValue, useReducedMotion, useSpring } from "motion/react";
 import type { PointerEvent, ReactNode } from "react";
 
 type MagneticProps = {
@@ -12,10 +12,15 @@ type MagneticProps = {
 
 /** Lets a call-to-action lean gently towards the cursor (mouse only). */
 export function Magnetic({ children, className, strength = 0.22 }: MagneticProps) {
+  const reducedMotion = useReducedMotion();
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const springX = useSpring(x, { stiffness: 180, damping: 16, mass: 0.4 });
   const springY = useSpring(y, { stiffness: 180, damping: 16, mass: 0.4 });
+
+  if (reducedMotion) {
+    return <div className={className}>{children}</div>;
+  }
 
   const follow = (event: PointerEvent<HTMLDivElement>) => {
     if (event.pointerType !== "mouse") return;

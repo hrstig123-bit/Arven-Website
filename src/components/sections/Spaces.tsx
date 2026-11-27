@@ -7,24 +7,25 @@ export function Spaces() {
   return (
     <SectionShell
       id="spaces"
-      tone="ivory-light"
-      className="surface-sand-wash overflow-hidden"
+      tone="graphite"
+      bridge="from-light"
+      className="surface-espresso-glow overflow-hidden"
     >
       <div className="container-page relative z-[1] py-24 lg:py-40">
         <header className="max-w-3xl">
           <Reveal>
-            <p className="eyebrow text-leather">Spaces — The life around it</p>
+            <p className="eyebrow text-champagne">Spaces — The life around it</p>
           </Reveal>
-          <h2 className="type-display mt-6">
+          <h2 className="type-display mt-6 text-ivory">
             <SplitText text="Rooms that make" />{" "}
             <SplitText
               text="room for thought."
               delay={0.15}
-              className="italic"
+              className="italic text-cream"
             />
           </h2>
           <Reveal delay={0.15}>
-            <p className="type-body mt-8 max-w-md text-graphite/75">
+            <p className="type-body mt-8 max-w-md text-ivory/70">
               Morning light, a cleared surface, one good lamp. The interiors
               that shape how we think about ARVEN, and where its objects are
               meant to live.
@@ -32,15 +33,14 @@ export function Spaces() {
           </Reveal>
         </header>
 
-        {/* Two chapters only — not the same masonry rhythm as Story. */}
         <div className="mt-16 grid gap-10 lg:mt-24 lg:grid-cols-12 lg:gap-8">
           <figure className="lg:col-span-7">
             <ParallaxImage
               photo={photos.lifeScandiDesk}
               sizes="(min-width: 1024px) 56vw, 100vw"
-              className="aspect-[4/5] lg:aspect-[5/4]"
+              className="aspect-[4/5] ring-1 ring-inset ring-ivory/12 lg:aspect-[5/4]"
             />
-            <figcaption className="eyebrow mt-4 text-graphite/55">
+            <figcaption className="eyebrow mt-4 text-ivory/50">
               A cleared surface
             </figcaption>
           </figure>
@@ -49,17 +49,17 @@ export function Spaces() {
             <ParallaxImage
               photo={photos.lifeLampLight}
               sizes="(min-width: 1024px) 40vw, 100vw"
-              className="aspect-[3/4]"
+              className="aspect-[3/4] ring-1 ring-inset ring-ivory/12"
               strength={5}
             />
-            <figcaption className="eyebrow mt-4 text-graphite/55">
+            <figcaption className="eyebrow mt-4 text-ivory/50">
               Late light
             </figcaption>
           </figure>
         </div>
       </div>
 
-      {/* Full-bleed chapter: the primary gesture of this section. */}
+      {/* Full-bleed chapter — lamp-lit close. */}
       <div className="relative isolate z-[1] flex min-h-[82svh] items-end overflow-hidden text-ivory lg:min-h-[94svh]">
         <ParallaxImage
           photo={photos.lifeInterior}
@@ -70,11 +70,15 @@ export function Spaces() {
         />
         <div
           aria-hidden
-          className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgba(22,19,16,0.82)_0%,rgba(22,19,16,0.28)_48%,rgba(22,19,16,0.08)_100%)]"
+          className="absolute inset-0 -z-10 bg-[radial-gradient(60%_50%_at_20%_20%,rgba(201,187,167,0.18)_0%,transparent_55%)]"
+        />
+        <div
+          aria-hidden
+          className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgba(31,26,23,0.9)_0%,rgba(41,35,31,0.45)_48%,rgba(41,35,31,0.2)_100%)]"
         />
         <div className="container-page pb-16 pt-40 lg:pb-28">
           <Reveal>
-            <p className="eyebrow text-ivory/75">A better space to work.</p>
+            <p className="eyebrow text-champagne">A better space to work.</p>
           </Reveal>
           <p className="type-display mt-6 max-w-4xl text-[clamp(2.35rem,5.4vw,5.35rem)]">
             <SplitText text="Calm is not the absence of things." />{" "}

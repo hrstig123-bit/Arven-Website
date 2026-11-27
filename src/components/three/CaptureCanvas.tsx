@@ -85,7 +85,7 @@ export default function CaptureCanvas({ product }: CaptureCanvasProps) {
         toneMapping: THREE.NeutralToneMapping,
       }}
       onCreated={({ gl }) => {
-        gl.setClearColor("#eae6dd", 1);
+        gl.setClearColor("#e0d5c5", 1);
       }}
       className="size-full"
     >

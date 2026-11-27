@@ -1,5 +1,3 @@
-import { Editions } from "@/components/sections/Editions";
-import { FeaturedProducts } from "@/components/sections/FeaturedProducts";
 import { Hero } from "@/components/sections/Hero";
 import { Intro } from "@/components/sections/Intro";
 import { Newsletter } from "@/components/sections/Newsletter";
@@ -12,9 +10,7 @@ export default function Home() {
     <>
       <Hero />
       <Intro />
-      <FeaturedProducts />
       <Showcase />
-      <Editions />
       <Story />
       <Spaces />
       <Newsletter />

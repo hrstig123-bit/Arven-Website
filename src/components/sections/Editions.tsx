@@ -4,6 +4,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
+import Link from "next/link";
 import { useRef } from "react";
 
 import { ArrowIcon } from "@/components/ui/Button";
@@ -222,8 +223,8 @@ export function Editions() {
                   </div>
                 </div>
 
-                <a
-                  href="#studio"
+                <Link
+                  href="/#studio"
                   onClick={() => showcase.setColorway(colorway.id)}
                   className="eyebrow group/link mt-5 flex items-center gap-3 self-start py-2 text-champagne"
                 >
@@ -231,7 +232,7 @@ export function Editions() {
                     View {colorway.name} in 3D
                   </span>
                   <ArrowIcon className="transition-transform duration-700 ease-luxe group-hover/link:translate-x-1.5" />
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

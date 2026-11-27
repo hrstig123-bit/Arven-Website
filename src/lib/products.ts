@@ -30,7 +30,7 @@ export const colorways: Colorway[] = [
     stamp: "#dcc7a4",
     stampMetalness: 0.7,
     edition: {
-      title: "Edition Brown",
+      title: "Leather Brown",
       note: "The signature. A deep saddle brown that warms with every season of use.",
       photo: photos.editionBrown,
     },
@@ -44,7 +44,7 @@ export const colorways: Colorway[] = [
     stamp: "#cfba93",
     stampMetalness: 0.75,
     edition: {
-      title: "Edition Black",
+      title: "Black",
       note: "Quiet and exact. A matte black that lets grain and stitching do the talking.",
       photo: photos.editionBlack,
     },
@@ -58,7 +58,7 @@ export const colorways: Colorway[] = [
     stamp: "#dcc7a4",
     stampMetalness: 0.7,
     edition: {
-      title: "Edition Forest",
+      title: "Forest Green",
       note: "A library green, borrowed from old desks and older books.",
       photo: photos.editionForest,
     },
@@ -72,7 +72,7 @@ export const colorways: Colorway[] = [
     stamp: "#f0e6d4",
     stampMetalness: 0.55,
     edition: {
-      title: "Edition Taupe",
+      title: "Taupe",
       note: "Soft, mineral and calm. The neutral that sits between wood and wall.",
       photo: photos.editionTaupe,
     },
@@ -86,7 +86,7 @@ export const colorways: Colorway[] = [
     stamp: "#7c5e45",
     stampMetalness: 0.1,
     edition: {
-      title: "Edition Ivory",
+      title: "Warm Ivory",
       note: "Light, open and Nordic. Pale leather for pale rooms and long mornings.",
       photo: photos.editionIvory,
     },

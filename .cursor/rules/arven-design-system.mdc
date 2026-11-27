@@ -1,0 +1,42 @@
+---
+description: ARVEN color tokens, typography, and visual design principles
+alwaysApply: true
+---
+
+# ARVEN Design System
+
+## Primary palette
+
+| Token role | Hex |
+|---|---|
+| Espresso Brown | `#29231F` |
+| Dark Walnut | `#403128` |
+| Warm Mocha | `#66513F` |
+| Muted Taupe | `#B09A80` |
+| Warm Sand | `#C9BBA7` |
+| Soft Cream | `#E0D5C5` |
+
+Map these through existing CSS variables in `src/app/globals.css` (semantic aliases like `graphite`/`ivory`/`leather` may wrap the palette — do not invent a parallel token system).
+
+## Typography
+
+- **Cormorant Garamond** — headings, display, wordmark
+- **Jost** — body, UI, eyebrows
+- Do not replace these fonts
+
+## Principles
+
+- Warm ambient lighting feel; natural shadows; subtle brass-adjacent accents via taupe/sand
+- Cream/sand islands for contrast against espresso/walnut majors — avoid one flat dark slab
+- Strong readability and accessible contrast
+- Consistent spacing and clear hierarchy
+- Responsive across mobile, tablet, desktop
+- Premium editorial product presentation
+
+## Don't
+
+- Random gradients, glow stacks, or multi-layer shadow noise
+- Default AI-looking purple/cream tropes unrelated to this palette
+- Hardcode one-off hexes when a theme token already exists
+---
+

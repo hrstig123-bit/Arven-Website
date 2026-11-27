@@ -43,9 +43,13 @@ export function Hero() {
       >
         <motion.div
           className="absolute inset-0"
-          initial={{ scale: 1.12 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: 2.8, ease: EASE, delay: start * 0.7 }}
+          initial={
+            reducedMotion
+              ? false
+              : { scale: 1.14, clipPath: "inset(8% 12% 18% 12%)" }
+          }
+          animate={{ scale: 1, clipPath: "inset(0% 0% 0% 0%)" }}
+          transition={{ duration: 2.9, ease: EASE, delay: start * 0.55 }}
         >
           <Image
             src={photos.hero.src}
@@ -120,9 +124,10 @@ export function Hero() {
           >
             <Magnetic>
               <Button
-                href="#objects"
+                href="/products"
                 variant="solid-ivory"
                 className="w-full sm:w-auto"
+                data-cursor="Explore"
               >
                 Explore the collection
               </Button>
@@ -134,6 +139,7 @@ export function Hero() {
                 variant="outline-ivory"
                 arrow={false}
                 className="w-full bg-black/25 backdrop-blur-sm sm:w-auto"
+                data-cursor="Studio"
               >
                 View in 3D
               </Button>
@@ -142,7 +148,11 @@ export function Hero() {
         </div>
 
         <motion.div className="mt-auto pb-8 pt-14" {...rise(1.1)}>
-          <a href="#intro" className="eyebrow inline-flex items-center gap-4">
+          <a
+            href="#intro"
+            className="eyebrow inline-flex items-center gap-4"
+            data-cursor="Scroll"
+          >
             <span
               aria-hidden
               className="scroll-cue__line relative block h-12 w-px overflow-hidden bg-ivory/25"

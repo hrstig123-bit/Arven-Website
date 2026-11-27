@@ -16,22 +16,32 @@
 }
 
 @theme {
-  /* Brand palette */
-  --color-leather: #604735;
-  --color-navy: #202d3c;
-  --color-soft-grey: #aeb2b1;
-  --color-graphite: #303432;
-  --color-ivory: #eae6dd;
+  /* Dark Cozy Scandinavian Luxury — core palette */
+  --color-espresso: #29231f;
+  --color-walnut: #403128;
+  --color-mocha: #66513f;
+  --color-taupe: #b09a80;
+  --color-sand: #c9bba7;
+  --color-cream: #e0d5c5;
 
-  /* Supporting surfaces & tints, derived from the palette above */
-  --color-ivory-light: #f3f0ea;
-  --color-ivory-deep: #e0d9cc;
-  --color-sand: #ddd7cb;
-  --color-sand-warm: #d4cbb8;
-  --color-leather-light: #8b6b55;
-  --color-leather-muted: #7a5c45;
-  --color-navy-soft: #2a3848;
-  --color-champagne: #cdb892;
+  /*
+   * Semantic aliases keep existing utility class names working site-wide:
+   * graphite ≈ espresso (dark), ivory ≈ cream (light), leather ≈ mocha (accent).
+   */
+  --color-graphite: #29231f;
+  --color-ivory: #e0d5c5;
+  --color-leather: #66513f;
+  --color-navy: #403128;
+  --color-soft-grey: #b09a80;
+
+  /* Supporting surfaces & tints */
+  --color-ivory-light: #e8e0d4;
+  --color-ivory-deep: #d4c8b6;
+  --color-sand-warm: #c9bba7;
+  --color-leather-light: #8a7058;
+  --color-leather-muted: #66513f;
+  --color-navy-soft: #4a3a30;
+  --color-champagne: #c9bba7;
 
   --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -42,8 +52,8 @@
 
 @layer base {
   html {
-    background: var(--color-ivory);
-    color: var(--color-graphite);
+    background: var(--color-espresso);
+    color: var(--color-cream);
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: 5rem;
   }
@@ -64,8 +74,8 @@
   }
 
   ::selection {
-    background: var(--color-leather);
-    color: var(--color-ivory);
+    background: var(--color-mocha);
+    color: var(--color-cream);
   }
 
   :focus-visible {
@@ -114,6 +124,15 @@
   }
 }
 
+/* Hero-scale display — reserved for branded first viewports. */
+@utility type-display-xl {
+  font-family: var(--font-serif);
+  font-size: clamp(3.25rem, 8vw, 7.5rem);
+  font-weight: 400;
+  letter-spacing: -0.022em;
+  line-height: 0.98;
+}
+
 /* Primary section display headline. */
 @utility type-display {
   font-family: var(--font-serif);
@@ -123,7 +142,7 @@
   line-height: 1.02;
 }
 
-/* Mid-scale section headline (studio, editions, newsletter). */
+/* Mid-scale section headline (studio, colors, newsletter). */
 @utility type-display-md {
   font-family: var(--font-serif);
   font-size: clamp(2.35rem, 4.8vw, 4.85rem);
@@ -210,19 +229,89 @@
   background: color-mix(in srgb, var(--color-graphite) 12%, transparent);
 }
 
-/* Soft sand wash for light sections that need a second plane of depth. */
+/* Soft warm wash for cream sections that need a second plane of depth. */
 @utility surface-sand-wash {
   background-image:
     radial-gradient(
       90% 70% at 12% 0%,
-      color-mix(in srgb, var(--color-sand-warm) 55%, transparent) 0%,
+      color-mix(in srgb, var(--color-sand) 45%, transparent) 0%,
       transparent 62%
     ),
     radial-gradient(
       80% 60% at 92% 18%,
-      color-mix(in srgb, var(--color-sand) 40%, transparent) 0%,
+      color-mix(in srgb, var(--color-mocha) 12%, transparent) 0%,
       transparent 58%
     );
+}
+
+/* Quiet walnut depth for dark product and studio surfaces. */
+@utility surface-walnut-wash {
+  background-image:
+    radial-gradient(
+      100% 80% at 70% 0%,
+      color-mix(in srgb, var(--color-walnut) 70%, transparent) 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      90% 70% at 10% 100%,
+      color-mix(in srgb, var(--color-mocha) 28%, transparent) 0%,
+      transparent 60%
+    );
+}
+
+/* Deeper espresso glow for commerce and utility pages. */
+@utility surface-espresso-glow {
+  background-image:
+    radial-gradient(
+      85% 70% at 50% -10%,
+      color-mix(in srgb, var(--color-walnut) 55%, transparent) 0%,
+      transparent 58%
+    ),
+    radial-gradient(
+      70% 55% at 100% 80%,
+      color-mix(in srgb, var(--color-mocha) 22%, transparent) 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      60% 50% at 0% 60%,
+      color-mix(in srgb, var(--color-taupe) 10%, transparent) 0%,
+      transparent 50%
+    );
+}
+
+/* Editorial panel — framed content island without looking like a dashboard card. */
+@utility panel-editorial {
+  border: 1px solid color-mix(in srgb, var(--color-cream) 12%, transparent);
+  background:
+    linear-gradient(
+      165deg,
+      color-mix(in srgb, var(--color-walnut) 55%, transparent) 0%,
+      color-mix(in srgb, var(--color-espresso) 88%, transparent) 100%
+    );
+  box-shadow: 0 28px 60px -36px rgba(0, 0, 0, 0.55);
+}
+
+@utility panel-editorial-light {
+  border: 1px solid color-mix(in srgb, var(--color-graphite) 10%, transparent);
+  background:
+    linear-gradient(
+      165deg,
+      color-mix(in srgb, var(--color-cream) 96%, white) 0%,
+      color-mix(in srgb, var(--color-sand) 35%, var(--color-cream)) 100%
+    );
+  box-shadow: 0 24px 50px -40px rgba(41, 35, 31, 0.35);
+}
+
+/* Soft lift used on product collection cards. */
+@utility lift-luxe {
+  transition:
+    transform 0.7s var(--ease-luxe),
+    box-shadow 0.7s var(--ease-luxe);
+
+  &:hover {
+    transform: translateY(-0.35rem);
+    box-shadow: 0 36px 70px -38px rgba(0, 0, 0, 0.7);
+  }
 }
 
 /* ---------------------------------------------------------------------------
@@ -234,8 +323,8 @@
   inset: 0;
   z-index: 90;
   pointer-events: none;
-  opacity: 0.055;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.19 0 0 0 0 0.2 0 0 0 0 0.2 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.16 0 0 0 0 0.14 0 0 0 0 0.12 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* ---------------------------------------------------------------------------
@@ -372,6 +461,55 @@
 }
 
 /* ---------------------------------------------------------------------------
+   Custom cursor (desktop fine pointer only — toggled via .arven-cursor-on)
+   --------------------------------------------------------------------------- */
+
+html.arven-cursor-on,
+html.arven-cursor-on body {
+  cursor: none;
+}
+
+html.arven-cursor-on a,
+html.arven-cursor-on button,
+html.arven-cursor-on [role="button"],
+html.arven-cursor-on input,
+html.arven-cursor-on textarea,
+html.arven-cursor-on select,
+html.arven-cursor-on summary,
+html.arven-cursor-on label[for] {
+  cursor: none;
+}
+
+/* Keep native cursor for keyboard users / forced colors. */
+@media (forced-colors: active) {
+  html.arven-cursor-on,
+  html.arven-cursor-on body,
+  html.arven-cursor-on a,
+  html.arven-cursor-on button {
+    cursor: auto;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Quantity stepper micro-interaction
+   --------------------------------------------------------------------------- */
+
+.qty-stepper button {
+  transition:
+    color 500ms var(--ease-luxe),
+    background-color 500ms var(--ease-luxe),
+    transform 500ms var(--ease-luxe);
+}
+
+.qty-stepper button:hover {
+  background-color: color-mix(in oklab, var(--color-ivory) 8%, transparent);
+}
+
+.qty-stepper button:active {
+  transform: scale(0.92);
+}
+
+/* ---------------------------------------------------------------------------
    Reduced motion
    --------------------------------------------------------------------------- */
 
@@ -384,5 +522,22 @@
   .scroll-cue__line::after,
   .animate-stage-enter {
     animation: none;
+  }
+
+  .lift-luxe,
+  .lift-luxe:hover {
+    transition: none;
+    transform: none;
+  }
+
+  .qty-stepper button:active {
+    transform: none;
+  }
+
+  html.arven-cursor-on,
+  html.arven-cursor-on body,
+  html.arven-cursor-on a,
+  html.arven-cursor-on button {
+    cursor: auto;
   }
 }

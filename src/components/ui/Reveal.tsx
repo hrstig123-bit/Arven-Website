@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
 
 import { cn } from "@/lib/cn";
@@ -18,6 +18,12 @@ type RevealProps = {
 
 /** Fades and lifts its children into place the first time they scroll in. */
 export function Reveal({ children, className, delay = 0, y = 28 }: RevealProps) {
+  const reducedMotion = useReducedMotion();
+
+  if (reducedMotion) {
+    return <div className={className}>{children}</div>;
+  }
+
   return (
     <motion.div
       data-reveal
@@ -50,7 +56,12 @@ export function SplitText({
   delay = 0,
   stagger = 0.045,
 }: SplitTextProps) {
+  const reducedMotion = useReducedMotion();
   const words = text.split(" ");
+
+  if (reducedMotion) {
+    return <span className={className}>{text}</span>;
+  }
 
   return (
     <motion.span
@@ -83,6 +94,17 @@ export function SplitText({
 
 /** A hairline that draws itself from left to right when scrolled into view. */
 export function RevealRule({ className }: { className?: string }) {
+  const reducedMotion = useReducedMotion();
+
+  if (reducedMotion) {
+    return (
+      <span
+        aria-hidden
+        className={cn("block h-px bg-current", className)}
+      />
+    );
+  }
+
   return (
     <motion.span
       aria-hidden
@@ -93,5 +115,47 @@ export function RevealRule({ className }: { className?: string }) {
       viewport={viewport}
       transition={{ duration: 1.4, ease: EASE }}
     />
+  );
+}
+
+type ClipRevealProps = {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+  /** Opening direction of the mask. */
+  from?: "left" | "bottom" | "inset";
+};
+
+/** Clip-path image/frame reveal — distinct from the soft lift used elsewhere. */
+export function ClipReveal({
+  children,
+  className,
+  delay = 0,
+  from = "bottom",
+}: ClipRevealProps) {
+  const reducedMotion = useReducedMotion();
+
+  if (reducedMotion) {
+    return <div className={className}>{children}</div>;
+  }
+
+  const hidden =
+    from === "left"
+      ? "inset(0 100% 0 0)"
+      : from === "inset"
+        ? "inset(12% 12% 12% 12%)"
+        : "inset(100% 0 0 0)";
+
+  return (
+    <motion.div
+      data-reveal
+      className={className}
+      initial={{ clipPath: hidden, opacity: 0.65 }}
+      whileInView={{ clipPath: "inset(0 0 0 0)", opacity: 1 }}
+      viewport={viewport}
+      transition={{ duration: 1.35, ease: EASE, delay }}
+    >
+      {children}
+    </motion.div>
   );
 }

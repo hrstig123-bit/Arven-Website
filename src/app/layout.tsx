@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 
+import { CartRoot } from "@/components/cart/CartRoot";
+import { ExperienceRoot } from "@/components/experience/ExperienceRoot";
 import { Footer } from "@/components/layout/Footer";
 import { IntroCurtain } from "@/components/layout/IntroCurtain";
 import { Navigation } from "@/components/layout/Navigation";
@@ -60,7 +62,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#eae6dd",
+  themeColor: "#29231f",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -71,7 +73,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-scroll-behavior="smooth"
       className={`${serif.variable} ${sans.variable} antialiased`}
     >
-      <body className="min-h-dvh bg-ivory text-graphite">
+      <body className="min-h-dvh bg-espresso text-ivory">
         {/* Without JavaScript nothing can scroll-reveal, so show everything. */}
         <noscript>
           <style>{`[data-reveal]{opacity:1!important;transform:none!important;clip-path:none!important}`}</style>
@@ -79,7 +81,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 
         <a
           href="#main"
-          className="eyebrow fixed left-4 top-4 z-[110] -translate-y-24 bg-graphite px-5 py-3 text-ivory transition-transform focus-visible:translate-y-0"
+          className="eyebrow fixed left-4 top-4 z-[110] -translate-y-24 bg-navy px-5 py-3 text-ivory transition-transform focus-visible:translate-y-0"
         >
           Skip to content
         </a>
@@ -90,6 +92,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Navigation />
           <main id="main">{children}</main>
           <Footer />
+          <CartRoot />
+          <ExperienceRoot />
         </MotionProvider>
 
         <div aria-hidden className="grain" />

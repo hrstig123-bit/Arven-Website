@@ -1,0 +1,40 @@
+---
+description: ARVEN stack conventions, reuse rules, and verification requirements
+alwaysApply: true
+---
+
+# ARVEN Development
+
+## Stack (do not replace without permission)
+
+- Next.js App Router · TypeScript · Tailwind CSS
+- Motion · GSAP / ScrollTrigger
+- Three.js · React Three Fiber
+- Read `AGENTS.md` and `node_modules/next/dist/docs/` before Next API changes
+
+## Always
+
+1. Inspect existing components/libs before adding new ones
+2. Reuse architecture (`SectionShell`, catalog, showcase-store, tokens)
+3. Preserve existing functionality unless the task says otherwise
+4. Prefer reusable, typed modules; keep changes small and scoped
+5. Avoid unnecessary dependencies
+6. After substantial work: run TypeScript, ESLint, and production build; report real results
+
+## Never
+
+- Rebuild the website without explicit permission
+- Remove or replace the R3F / Three.js studio without explicit permission
+- Strip animations (Motion/GSAP/CSS) without explicit permission
+- Make unrelated drive-by refactors or file edits
+- Invent passing test/build results
+
+## Workflow before substantial changes
+
+1. Read relevant `.cursor/rules`
+2. Inspect the existing implementation
+3. Make the smallest appropriate change
+4. Test (tsc / eslint / build as appropriate)
+5. Report changed files and remaining issues
+---
+

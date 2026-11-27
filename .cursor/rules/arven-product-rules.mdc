@@ -1,0 +1,38 @@
+---
+description: ARVEN catalog honesty, materials, and supplier-fulfillment business rules
+alwaysApply: true
+---
+
+# ARVEN Product & Business Rules
+
+## Catalog products
+
+- Desk Mat
+- Cable Manager
+- Desk Organizer
+- Pen Holder
+
+Commercial catalog lives in `src/lib/catalog.ts`. The 3D Collection 01 prototypes in `src/lib/products.ts` are separate visual studies — do not merge them into “confirmed product facts.”
+
+## Material truth
+
+- **Desk Mat** material is **PU synthetic leather / leather-look** — never call it genuine leather in catalog/PDP copy
+- Leave unknown materials, dimensions, and prices **unset** until confirmed
+- Never invent specifications, certifications, reviews, ratings, or stock levels
+
+## Imagery
+
+- Studio / concept renders must be labelled as such
+- Never present concept imagery as verified supplier product photography
+
+## Business model
+
+- ARVEN **does not hold inventory** — supplier direct fulfillment only
+- At most one sample of each product may be purchased for testing
+- Do not build inventory systems that assume ARVEN warehouses stock
+- Do not implement checkout or payment without explicit approval
+
+## Fulfillment mindset
+
+When commerce is eventually added, design toward supplier fulfillment — not ARVEN-owned stock counts.
+---

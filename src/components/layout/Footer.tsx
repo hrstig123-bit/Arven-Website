@@ -1,31 +1,36 @@
+import Link from "next/link";
+
+import { MediaBackdrop } from "@/components/ui/MediaBackdrop";
 import { Reveal, RevealRule } from "@/components/ui/Reveal";
-import { SectionShell } from "@/components/ui/SectionShell";
 import { Wordmark } from "@/components/ui/Wordmark";
-import { products } from "@/lib/products";
+import { catalogProducts } from "@/lib/catalog";
+import { photos } from "@/lib/images";
 
 const explore = [
-  { href: "#objects", label: "Objects" },
-  { href: "#studio", label: "Studio" },
-  { href: "#editions", label: "Editions" },
-  { href: "#story", label: "Story" },
-  { href: "#spaces", label: "Spaces" },
+  { href: "/products", label: "Products" },
+  { href: "/wishlist", label: "Wishlist" },
+  { href: "/cart", label: "Cart" },
+  { href: "/#studio", label: "Studio" },
+  { href: "/#colors", label: "Colors" },
+  { href: "/#story", label: "Story" },
+  { href: "/#spaces", label: "Spaces" },
 ];
 
 export function Footer() {
   return (
-    <SectionShell
-      as="footer"
-      id="footer"
-      tone="navy"
-      bridge="from-leather"
+    <MediaBackdrop
+      photo={photos.storyWalnut}
+      overlay="dark"
+      className="scroll-mt-20 text-ivory"
     >
-      <div className="container-page relative z-[1] pb-10 pt-20 lg:pt-28">
+      <footer id="footer" className="relative z-[1]">
+      <div className="container-page pb-10 pt-20 lg:pt-28">
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-8">
           <Reveal className="lg:col-span-5">
-            <p className="type-pull max-w-sm sm:text-[2.15rem]">
+            <p className="type-pull max-w-sm sm:text-[2.25rem]">
               A better space <em className="font-light">to work.</em>
             </p>
-            <p className="type-body mt-6 max-w-sm text-[0.9375rem] text-ivory/65">
+            <p className="type-body mt-6 max-w-sm text-[0.9375rem] text-ivory/70">
               ARVEN designs workspace objects in leather, walnut and brass —
               made to bring calm and order to the place you think.
             </p>
@@ -47,9 +52,12 @@ export function Footer() {
           <Reveal delay={0.18} className="lg:col-span-2">
             <h2 className="eyebrow text-soft-grey">Collection 01</h2>
             <ul className="type-body mt-6 space-y-3 text-[0.9375rem]">
-              {products.map((product) => (
-                <li key={product.id}>
-                  <a href="#objects" className="link-underline">
+              {catalogProducts.map((product) => (
+                <li key={product.slug}>
+                  <a
+                    href={`/products/${product.slug}`}
+                    className="link-underline"
+                  >
                     {product.name}
                   </a>
                 </li>
@@ -61,9 +69,9 @@ export function Footer() {
             <h2 className="eyebrow text-soft-grey">Stay close</h2>
             <ul className="type-body mt-6 space-y-3 text-[0.9375rem]">
               <li>
-                <a href="#newsletter" className="link-underline">
+                <Link href="/#newsletter" className="link-underline">
                   Join the list
-                </a>
+                </Link>
               </li>
               <li>
                 <a href="#top" className="link-underline">
@@ -94,6 +102,7 @@ export function Footer() {
           </p>
         </div>
       </div>
-    </SectionShell>
+      </footer>
+    </MediaBackdrop>
   );
 }
